@@ -30,4 +30,86 @@
       border-radius: 20px;
       box-shadow: 0 10px 30px rgba(255, 121, 176, 0.15);
       padding: 28px 24px 32px;
-      text
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(20px, 4.8vw, 32px);
+      line-height: 1.35;
+      color: var(--pink);
+      letter-spacing: .02em;
+      font-weight: 700;
+    }
+    .sub {
+      margin: 0 0 20px;
+      color: #9d6b83;
+      font-size: 14px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 6px;
+    }
+    button {
+      appearance: none;
+      border: 2px solid var(--btn-border);
+      background: var(--btn);
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: clamp(16px, 3.8vw, 18px);
+      cursor: pointer;
+      transition: transform .05s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 4px 12px rgba(255, 121, 176, 0.08);
+    }
+    button:hover { background: var(--btn-hover); }
+    button:active { transform: translateY(1px) scale(0.99); }
+    #result {
+      min-height: 1.6em;
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: .02em;
+    }
+    .ok { color: var(--ok); }
+    .ng { color: var(--ng); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>おかえり、ご飯にする？お風呂にする？それとも私？</h1>
+    <p class="sub">（筑紫A丸ゴシックが未インストールの場合は別フォントで表示されます）</p>
+
+    <div class="buttons">
+      <button data-answer="ng">ご飯</button>
+      <button data-answer="ng">お風呂</button>
+      <button data-answer="ok">私</button>
+    </div>
+
+    <div id="result" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const resultEl = document.getElementById('result');
+
+    function show(msg, ok) {
+      resultEl.textContent = msg;
+      resultEl.className = ok ? 'ok' : 'ng';
+    }
+
+    // クリックイベント（イベント委譲）
+    document.querySelector('.buttons').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      const type = btn.dataset.answer;
+      if (type === 'ok') {
+        show('正解：よくできました。', true);
+      } else {
+        const label = btn.textContent.trim();
+        show(`不正解：「${label}」ではありません。`, false);
+      }
+    });
+  </script>
+</body>
+</html>
